@@ -1,0 +1,109 @@
+@font-face {
+  font-family: Recursive;
+  src: url(/fonts/Recursive-Variable.ttf);
+  font-weight: 300 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Atkinson;
+  src: url(/fonts/AtkinsonHyperlegibleNext-Variable.ttf);
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --font-recursive: Recursive, sans-serif;
+  --font-atkinson: Atkinson, Arial, sans-serif;
+}
+.preview-controls {
+  position: fixed;
+  z-index: 490;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  right: 16px;
+  font: 600 14px/1.3 var(--font-atkinson);
+  color: #0e1116;
+}
+.preview-switch,
+.preview-note,
+.preview-login {
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 2px 16px #0e111626;
+  border: 1px solid #0e111622;
+  padding: 4px;
+}
+.preview-switch {
+  display: flex;
+  width: max-content;
+  margin-left: auto;
+}
+.preview-switch button,
+.preview-switch a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.preview-switch img {
+  width: 17px;
+}
+.preview-switch a {
+  color: white;
+  background: #0e1116;
+  text-decoration: none;
+}
+.preview-switch a:hover,
+.preview-switch a:focus-visible {
+  background: #2f5aa6;
+}
+.preview-note {
+  padding: 20px;
+  width: min(310px, 90vw);
+  margin-bottom: 8px;
+  border-radius: 16px;
+  font-weight: 400;
+  font-size: 16px;
+}
+.preview-note p {
+  margin: 8px 0;
+}
+.preview-note a,
+.preview-note button,
+.preview-error button {
+  display: block;
+  padding: 6px 0;
+  text-decoration: underline;
+  color: #2f5aa6;
+  cursor: pointer;
+}
+.preview-login {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 12px;
+  padding: 8px 18px;
+  z-index: 500;
+  width: max-content;
+}
+.preview-error {
+  margin: 10vh auto;
+  padding: 24px;
+  max-width: 560px;
+}
+@media (max-width: 650px) {
+  .preview-controls {
+    bottom: 8px;
+    right: 8px;
+    font-size: 12px;
+  }
+  .preview-switch button,
+  .preview-switch a {
+    padding: 6px 9px;
+  }
+}
+@media print {
+  .preview-controls {
+    display: none;
+  }
+}
