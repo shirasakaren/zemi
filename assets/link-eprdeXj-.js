@@ -1,0 +1,1 @@
+import{j as s,u as o}from"./index-CltCCII8.js";function m({prefetch:n,replace:e,scroll:i,legacyBehavior:p,passHref:c,href:a,onNavigate:u,...r}){const t=typeof a=="string"?a:a.pathname+"?"+new URLSearchParams(a.query);return s.jsx("a",{...r,"data-replace":e||void 0,href:o(t)})}export{m as L};

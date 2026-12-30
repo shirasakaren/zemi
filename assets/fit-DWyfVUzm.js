@@ -1,0 +1,1 @@
+import{j as a}from"./index-CltCCII8.js";import{u as c}from"./events-803f4abc.esm-CDA45ph9.js";import"./with-selector-UC4xt1_8.js";function j({children:r,width:i,height:t,max:n=1,fill:o=.92}){const s=c(u=>u.viewport),e=s.width*o/i,p=t?s.height*o/t:1/0,m=Math.min(n,e,p);return a.jsx("group",{scale:m,children:r})}export{j as Fit,j as default};

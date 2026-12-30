@@ -1,0 +1,22 @@
+import{r as x,B as g,j as L}from"./index-CltCCII8.js";import{p as W}from"./character-n2rUaNzl.js";import{p as K}from"./use-reduced-motion-DpJxAJhC.js";import{c as $}from"./utils-BtedmVqG.js";const Y="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}",q=`precision mediump float;
+uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform vec3 uColors[4];uniform float uIntensity;uniform float uGrain;uniform vec3 uBase;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes;
+  // Work in units of the short side so blobs keep their size on tall and wide boxes.
+  vec2 R=uRes/min(uRes.x,uRes.y);
+  vec2 p=uv*R;
+  vec2 m=uMouse*R;
+  vec3 col=uBase;
+  for(int i=0;i<4;i++){
+    float f=float(i);
+    vec2 c=R*.5+vec2(cos(uTime*.13*(1.+f*.31)+f*1.7)*.4*R.x,sin(uTime*.11*(1.+f*.27)+f*2.3)*.36*R.y);
+    c+=(m-c)*(.14-f*.02);
+    float r=.62+.1*sin(uTime*.23+f*1.3);
+    float a=1.-smoothstep(0.,r,length(p-c));
+    a*=a;
+    col=mix(col,uColors[i],a*uIntensity);
+  }
+  col+=(hash(gl_FragCoord.xy+fract(uTime*.37)*91.)-.5)*uGrain;
+  gl_FragColor=vec4(col,1.);
+}`;function G(l){const f=l.replace("#",""),s=parseInt(f.length===3?f.replace(/./g,"$&$&"):f,16);return[(s>>16&255)/255,(s>>8&255)/255,(s&255)/255]}function ee({className:l,style:f,colors:s=[g.colors.blue,g.colors.red,g.colors.yellow,g.colors.green],intensity:A=.5,speed:y=1,grain:w=.05,follow:S=!0,resolution:v=.5,base:R="#ffffff"}){const T=x.useRef(null),[j,E]=x.useState(!1),z=s.join(",");if(x.useEffect(()=>{const r=T.current;if(!r)return;const e=r.getContext("webgl",{antialias:!1,alpha:!1,premultipliedAlpha:!1,powerPreference:"low-power"})??null;if(!e){E(!0);return}const m=(t,a)=>{const i=e.createShader(t);if(e.shaderSource(i,a),e.compileShader(i),!e.getShaderParameter(i,e.COMPILE_STATUS))throw new Error(e.getShaderInfoLog(i)??"shader");return i};let o;try{if(o=e.createProgram(),e.attachShader(o,m(e.VERTEX_SHADER,Y)),e.attachShader(o,m(e.FRAGMENT_SHADER,q)),e.linkProgram(o),!e.getProgramParameter(o,e.LINK_STATUS))throw new Error("link")}catch(t){console.warn("[zemi backdrop] shader failed, using the CSS fallback.",t),E(!0);return}e.useProgram(o);const F=e.createBuffer();e.bindBuffer(e.ARRAY_BUFFER,F),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW);const M=e.getAttribLocation(o,"p");e.enableVertexAttribArray(M),e.vertexAttribPointer(M,2,e.FLOAT,!1,0,0);const c=t=>e.getUniformLocation(o,t),D=c("uRes"),N=c("uTime"),U=c("uMouse"),O=Array.from({length:4},(t,a)=>G(s[a%s.length]??"#ffffff")).flat();e.uniform3fv(c("uColors"),new Float32Array(O)),e.uniform1f(c("uIntensity"),A),e.uniform1f(c("uGrain"),w),e.uniform3fv(c("uBase"),new Float32Array(G(R)));const V=K(),n={x:.5,y:.5,tx:.5,ty:.5};let u=0,B=!0,_=12,d=performance.now();const C=()=>{const t=Math.max(1,Math.round(r.clientWidth*v)),a=Math.max(1,Math.round(r.clientHeight*v));(r.width!==t||r.height!==a)&&(r.width=t,r.height=a,e.viewport(0,0,t,a)),e.uniform2f(D,t,a)},b=()=>{e.uniform1f(N,_),e.uniform2f(U,n.x,n.y),e.drawArrays(e.TRIANGLES,0,3)},H=t=>{u=0;const a=Math.min(.05,(t-d)/1e3);if(d=t,_+=a*y,S){const i=W.get();if(i.active){const p=r.getBoundingClientRect();n.tx=Math.min(1.2,Math.max(-.2,(i.x-p.left)/(p.width||1))),n.ty=Math.min(1.2,Math.max(-.2,1-(i.y-p.top)/(p.height||1)))}n.x+=(n.tx-n.x)*.04,n.y+=(n.ty-n.y)*.04}b(),h()},h=()=>{!u&&B&&!V&&document.visibilityState==="visible"&&(u=requestAnimationFrame(H))};C(),b();const I=new ResizeObserver(()=>{C(),b()});I.observe(r);const P=new IntersectionObserver(([t])=>{B=!!t?.isIntersecting,d=performance.now(),h()});P.observe(r);const k=()=>{d=performance.now(),h()};return document.addEventListener("visibilitychange",k),h(),()=>{u&&cancelAnimationFrame(u),I.disconnect(),P.disconnect(),document.removeEventListener("visibilitychange",k),e.deleteBuffer(F),e.deleteProgram(o)}},[z,A,y,w,S,v,R]),j){const[r,e,m,o]=s;return L.jsx("div",{"aria-hidden":"true",className:$("pointer-events-none",l??"absolute inset-0"),style:{background:`radial-gradient(40% 50% at 18% 30%, ${r}33, transparent 70%), radial-gradient(38% 46% at 82% 24%, ${e}2b, transparent 70%), radial-gradient(42% 50% at 70% 80%, ${m}38, transparent 70%), radial-gradient(40% 48% at 24% 82%, ${o}2b, transparent 70%), ${R}`,...f}})}return L.jsx("canvas",{ref:T,"aria-hidden":"true",className:$("pointer-events-none block",l??"absolute inset-0 size-full"),style:f})}export{ee as S};
