@@ -1,0 +1,1 @@
+import{r as e}from"./index-CsmLHe-O.js";const t=e.createContext({quality:"high",reduced:!1,visible:!0});function n(){return e.useContext(t)}export{t as S,n as u};

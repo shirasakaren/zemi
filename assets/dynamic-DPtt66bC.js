@@ -1,0 +1,1 @@
+import{r as t,j as n}from"./index-CsmLHe-O.js";function l(r,o={}){const c=t.lazy(async()=>{const a=await r();return{default:a.default??a}}),s=o.loading;return a=>n.jsx(t.Suspense,{fallback:s?n.jsx(s,{}):null,children:n.jsx(c,{...a})})}export{l as d};

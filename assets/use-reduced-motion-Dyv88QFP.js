@@ -1,0 +1,1 @@
+import{u as o}from"./use-media-query-CDnDXire.js";const e="(prefers-reduced-motion: reduce)";function r(){return o(e,!1)}function u(){return typeof window<"u"&&!!window.matchMedia?.(e).matches}export{u as p,r as u};

@@ -1,0 +1,1 @@
+import{r as s,j as r}from"./index-CsmLHe-O.js";import{R as n,b as a}from"./input-D9NAz44A.js";function p({readOnly:e,children:t}){const o=s.useContext(n);return r.jsx(n.Provider,{value:o||e,children:t})}function x(e){const t=s.useContext(n),o=a();return!!(e??(o?.readOnly||t))}export{p as R,x as u};

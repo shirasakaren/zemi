@@ -1,0 +1,1 @@
+import{j as t}from"./index-CsmLHe-O.js";import{Q as e}from"./quiet-card-DawrsTxK.js";import"./shapes-BynQCzSJ.js";function s(){return t.jsx(e,{title:"Nothing plays at this link.",children:"Check the address, or grab a fresh link in Zemi Studio: open the show, then OBS."})}export{s as default};
